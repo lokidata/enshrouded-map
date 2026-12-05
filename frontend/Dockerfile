@@ -14,7 +14,7 @@ COPY --from=build /build/dist/frontend/browser /usr/share/nginx/html
 USER root
 RUN apk upgrade --no-cache libcrypto3 libssl3 zlib musl musl-utils brotli-libs curl libcurl libexpat libxslt libxml2
 # Minimum version: forces this layer to rebuild (the CI GHA cache kept an older libxml2) and fails the build if the repo lacks the fix.
-RUN apk add --no-cache "libxml2>=2.13.9-r5" "libssl3>=3.5.9-r2" "libcrypto3>=3.5.9-r2"
+RUN apk add --no-cache "libxml2>=2.13.9-r5" "libssl3>=3.5.9-r2" "libcrypto3>=3.5.9-r2" "busybox>=1.37.0-r32" "busybox-binsh>=1.37.0-r32" "ssl_client>=1.37.0-r32"
 # Config baked into the image: nothing to mount, so the same image runs from compose or Portainer.
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY nginx/security-headers.conf /etc/nginx/security-headers.conf
