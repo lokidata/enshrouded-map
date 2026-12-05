@@ -15,7 +15,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  ci:
+    name: ci
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
   publish:
+    needs: ci
     name: publish (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
