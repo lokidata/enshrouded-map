@@ -10,7 +10,9 @@ RUN python -m venv /opt/venv \
 FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 # Fixed packages that the pinned base image does not have yet (apt); Dependabot moves the base forward.
-RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade apt libapt-pkg7.0 libc6 libc-bin libzstd1 zlib1g passwd login.defs openssl libssl3t64 openssl-provider-legacy \
+# Bump APT_REFRESH to rebuild this layer when the GHA cache serves a stale apt result.
+ARG APT_REFRESH=2026-12-17
+RUN : "$APT_REFRESH" && apt-get update && apt-get install -y --no-install-recommends --only-upgrade apt libapt-pkg7.0 libc6 libc-bin libzstd1 zlib1g passwd login.defs openssl libssl3t64 openssl-provider-legacy \
  && rm -rf /var/lib/apt/lists/*
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app \
  && mkdir /data && chown app /data
